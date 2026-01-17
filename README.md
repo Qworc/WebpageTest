@@ -1,1 +1,0 @@
-# qworco.github.io
