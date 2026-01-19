@@ -3,1216 +3,955 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project SF - Demo Development Roadmap</title>
+    <title>ProjectSF Demo Roadmap</title>
     <style>
-        :root {
-            --bg-dark: #0a0a0a;
-            --bg-card: #141414;
-            --bg-card-hover: #1a1a1a;
-            --accent-red: #8b0000;
-            --accent-red-light: #a52a2a;
-            --accent-gold: #8b7355;
-            --text-primary: #e8e8e8;
-            --text-secondary: #a0a0a0;
-            --text-muted: #606060;
-            --border-color: #2a2a2a;
-            --success: #2d5a2d;
-            --warning: #5a4a2d;
-            --danger: #5a2d2d;
-            --info: #2d3a5a;
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
+        
         body {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text-primary);
-            line-height: 1.6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
             min-height: 100vh;
+            padding: 40px 20px;
+            color: #e0e0e0;
         }
-
+        
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 20px;
         }
-
-        /* Header */
-        header {
+        
+        h1 {
             text-align: center;
-            padding: 50px 20px;
-            background: linear-gradient(180deg, #050505 0%, var(--bg-dark) 100%);
-            border-bottom: 2px solid var(--accent-red);
-            margin-bottom: 40px;
-        }
-
-        header h1 {
-            font-size: 2.8rem;
-            font-weight: 300;
-            letter-spacing: 0.4rem;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            text-shadow: 0 0 30px rgba(139, 0, 0, 0.4);
-        }
-
-        header .subtitle {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            letter-spacing: 0.2rem;
-        }
-
-        .demo-badge {
-            display: inline-block;
-            background: var(--accent-red);
-            color: white;
-            padding: 8px 20px;
-            border-radius: 4px;
-            margin-top: 20px;
-            font-weight: 600;
-            letter-spacing: 0.1rem;
-        }
-
-        /* Progress Overview */
-        .progress-overview {
-            background: var(--bg-card);
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 40px;
-            border: 1px solid var(--border-color);
-        }
-
-        .progress-overview h2 {
-            font-size: 1.4rem;
-            margin-bottom: 20px;
-            color: var(--accent-gold);
-        }
-
-        .progress-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 25px;
-        }
-
-        .stat-box {
-            background: var(--bg-dark);
-            padding: 20px;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        .stat-number {
+            color: #ff6b6b;
             font-size: 2.5rem;
-            font-weight: 300;
-            color: var(--text-primary);
-        }
-
-        .stat-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.1rem;
-        }
-
-        .progress-bar-container {
-            background: var(--bg-dark);
-            border-radius: 8px;
-            padding: 15px 20px;
-        }
-
-        .progress-bar-label {
-            display: flex;
-            justify-content: space-between;
             margin-bottom: 10px;
-            font-size: 0.9rem;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
         }
-
-        .progress-bar {
-            height: 12px;
-            background: #1a1a1a;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-red), #c41e3a);
-            border-radius: 6px;
-            transition: width 0.5s ease;
-        }
-
-        /* Phase Sections */
-        .phase {
-            margin-bottom: 50px;
-        }
-
-        .phase-header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid var(--border-color);
-        }
-
-        .phase-number {
-            background: var(--accent-red);
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            font-weight: 600;
-        }
-
-        .phase-info h2 {
-            font-size: 1.5rem;
-            font-weight: 500;
-            margin-bottom: 5px;
-        }
-
-        .phase-info p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .phase-time {
-            margin-left: auto;
-            text-align: right;
-        }
-
-        .phase-time .time {
-            font-size: 1.3rem;
-            color: var(--accent-gold);
-        }
-
-        .phase-time .label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-        }
-
-        /* Task Cards */
-        .task-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .task {
-            background: var(--bg-card);
-            border-radius: 8px;
-            padding: 20px;
-            border: 1px solid var(--border-color);
-            display: grid;
-            grid-template-columns: auto 1fr auto auto;
-            gap: 20px;
-            align-items: center;
-            transition: all 0.2s;
-        }
-
-        .task:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--accent-red);
-        }
-
-        .task-order {
-            background: var(--bg-dark);
-            color: var(--text-muted);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .task-content h3 {
-            font-size: 1.1rem;
-            font-weight: 500;
-            margin-bottom: 5px;
-        }
-
-        .task-content p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .task-status {
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05rem;
-        }
-
-        .status-done {
-            background: var(--success);
-            color: #90EE90;
-        }
-
-        .status-partial {
-            background: var(--warning);
-            color: #FFD700;
-        }
-
-        .status-todo {
-            background: var(--danger);
-            color: #FF6B6B;
-        }
-
-        .status-optional {
-            background: var(--info);
-            color: #87CEEB;
-        }
-
-        .task-time {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            white-space: nowrap;
-        }
-
-        /* What You Have Section */
-        .current-features {
-            background: var(--bg-card);
-            border-radius: 12px;
-            padding: 30px;
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
             margin-bottom: 40px;
-            border: 1px solid var(--success);
+            font-size: 0.9rem;
         }
-
-        .current-features h2 {
-            color: #90EE90;
+        
+        .progress-bar {
+            background: #2a2a4a;
+            border-radius: 10px;
+            height: 30px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #ff6b6b, #ffa500);
+            height: 100%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        
+        .section {
+            background: rgba(42, 42, 74, 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 107, 107, 0.2);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: #ff6b6b;
             display: flex;
             align-items: center;
             gap: 10px;
         }
-
-        .feature-grid {
+        
+        .section-progress {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .task-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 15px;
         }
-
-        .feature-item {
-            background: var(--bg-dark);
+        
+        .task {
+            background: rgba(30, 30, 50, 0.8);
+            border-radius: 10px;
             padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .task:hover {
+            background: rgba(40, 40, 60, 0.9);
+            transform: translateY(-2px);
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+        
+        .task.completed {
+            background: rgba(65, 161, 97, 0.2);
+            border-color: rgba(65, 161, 97, 0.4);
+        }
+        
+        .task.completed .task-text {
+            text-decoration: line-through;
+            color: #888;
+        }
+        
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #ff6b6b;
             border-radius: 6px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
         }
-
-        .feature-check {
-            color: #90EE90;
-            font-size: 1.2rem;
+        
+        .task.completed .checkbox {
+            background: #41a161;
+            border-color: #41a161;
         }
-
-        .feature-item span {
-            color: var(--text-secondary);
+        
+        .checkbox::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
-
-        /* Demo Structure */
-        .demo-structure {
-            background: var(--bg-card);
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 40px;
-            border: 1px solid var(--border-color);
+        
+        .task.completed .checkbox::after {
+            opacity: 1;
         }
-
-        .demo-structure h2 {
-            color: var(--accent-gold);
-            margin-bottom: 25px;
+        
+        .task-content {
+            flex: 1;
         }
-
-        .timeline {
-            position: relative;
-            padding-left: 30px;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 8px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: var(--border-color);
-        }
-
-        .timeline-item {
-            position: relative;
-            padding-bottom: 30px;
-        }
-
-        .timeline-item:last-child {
-            padding-bottom: 0;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -26px;
-            top: 5px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: var(--accent-red);
-            border: 3px solid var(--bg-dark);
-        }
-
-        .timeline-time {
-            font-size: 0.85rem;
-            color: var(--accent-gold);
+        
+        .task-text {
+            font-size: 0.95rem;
             margin-bottom: 5px;
         }
-
-        .timeline-title {
-            font-size: 1.1rem;
-            font-weight: 500;
-            margin-bottom: 8px;
+        
+        .task-status {
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
         }
-
-        .timeline-desc {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
+        
+        .status-done {
+            background: rgba(65, 161, 97, 0.3);
+            color: #41a161;
         }
-
-        /* Summary Table */
-        .summary-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
+        
+        .status-partial {
+            background: rgba(255, 165, 0, 0.3);
+            color: #ffa500;
         }
-
-        .summary-table th,
-        .summary-table td {
-            padding: 15px;
-            text-align: left;
-            border-bottom: 1px solid var(--border-color);
+        
+        .status-todo {
+            background: rgba(255, 107, 107, 0.3);
+            color: #ff6b6b;
         }
-
-        .summary-table th {
-            background: var(--bg-dark);
-            color: var(--text-muted);
-            font-weight: 500;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 0.05rem;
-        }
-
-        .summary-table td {
-            color: var(--text-secondary);
-        }
-
-        .summary-table tr:hover td {
-            background: rgba(139, 0, 0, 0.1);
-        }
-
-        /* Priority Legend */
+        
         .legend {
             display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
             margin-bottom: 30px;
-            padding: 15px;
-            background: var(--bg-card);
-            border-radius: 8px;
+            flex-wrap: wrap;
         }
-
+        
         .legend-item {
             display: flex;
             align-items: center;
             gap: 8px;
             font-size: 0.85rem;
-            color: var(--text-secondary);
+            color: #888;
         }
-
+        
         .legend-dot {
             width: 12px;
             height: 12px;
             border-radius: 50%;
         }
-
-        .legend-dot.critical { background: #FF6B6B; }
-        .legend-dot.high { background: #FFD700; }
-        .legend-dot.medium { background: #87CEEB; }
-        .legend-dot.done { background: #90EE90; }
-
-        /* Checklist */
-        .checklist {
-            background: var(--bg-card);
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 40px;
-            border: 1px solid var(--border-color);
+        
+        .copy-url {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
         }
-
-        .checklist h2 {
-            margin-bottom: 20px;
+        
+        .copy-url:hover {
+            background: #ff5252;
+            transform: scale(1.05);
         }
-
-        .check-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border-color);
+        
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: #41a161;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
         }
-
-        .check-item:last-child {
-            border-bottom: none;
-        }
-
-        .check-box {
-            width: 22px;
-            height: 22px;
-            border: 2px solid var(--border-color);
-            border-radius: 4px;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .check-item.done .check-box {
-            background: var(--success);
-            border-color: #90EE90;
-        }
-
-        .check-item.done .check-box::after {
-            content: '✓';
-            color: #90EE90;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-        }
-
-        .check-text {
-            flex: 1;
-        }
-
-        .check-text strong {
-            display: block;
-            margin-bottom: 3px;
-        }
-
-        .check-text span {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 40px;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-color);
-            margin-top: 60px;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 1.8rem;
-                letter-spacing: 0.2rem;
-            }
-
-            .task {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-
-            .task-order {
-                display: none;
-            }
-
-            .phase-header {
-                flex-wrap: wrap;
-            }
-
-            .phase-time {
-                margin-left: 0;
-                width: 100%;
-                text-align: left;
-                margin-top: 10px;
-            }
-        }
-
-        /* Print Styles */
-        @media print {
-            body {
-                background: white;
-                color: black;
-            }
-
-            .task, .phase, .current-features, .demo-structure, .checklist {
-                break-inside: avoid;
-            }
+        
+        .toast.show {
+            opacity: 1;
         }
     </style>
 </head>
 <body>
+    <div class="container">
+        <h1>🎮 ProjectSF Demo Roadmap</h1>
+        <p class="subtitle">Silent Hill / Resident Evil Style Survival Horror Demo</p>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill">0%</div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #41a161;"></div>
+                <span>Implemented</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #ffa500;"></div>
+                <span>Partially Done</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #ff6b6b;"></div>
+                <span>To Do</span>
+            </div>
+        </div>
 
-<header>
-    <h1>Project SF</h1>
-    <p class="subtitle">PS1 Survival Horror Demo Development Roadmap</p>
-    <div class="demo-badge">30-MINUTE DEMO BUILD</div>
-</header>
+        <!-- Core Systems -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">🔧 Core Systems</h2>
+                <span class="section-progress" id="core-progress"></span>
+            </div>
+            <div class="task-grid" id="core-tasks">
+                <div class="task" data-id="core-1" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Third Person Character Controller</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="core-2" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Tank Controls / Movement System</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="core-3" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Fixed Camera System</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="core-4" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Save/Load System (EMS)</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="core-5" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Health System Component</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="core-6" data-status="partial">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Player Death & Respawn</div>
+                        <span class="task-status status-partial">Needs Polish</span>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-<div class="container">
+        <!-- Inventory & Items -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">🎒 Inventory & Items</h2>
+                <span class="section-progress" id="inventory-progress"></span>
+            </div>
+            <div class="task-grid" id="inventory-tasks">
+                <div class="task" data-id="inv-1" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Inventory Component System</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="inv-2" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Pickup Data Assets (PDA_Pickups)</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="inv-3" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Item Pickup & Collection</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="inv-4" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Inventory UI Widget</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="inv-5" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Inventory Save/Load</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="inv-6" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Item Combination System</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="inv-7" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Key Items & Examine Screen</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="inv-8" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Notes/Documents Collection</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    <!-- Progress Overview -->
-    <section class="progress-overview">
-        <h2>📊 Demo Progress Overview</h2>
-        <div class="progress-stats">
-            <div class="stat-box">
-                <div class="stat-number">12</div>
-                <div class="stat-label">Features Complete</div>
+        <!-- Combat & Weapons -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">⚔️ Combat & Weapons</h2>
+                <span class="section-progress" id="combat-progress"></span>
             </div>
-            <div class="stat-box">
-                <div class="stat-number">14</div>
-                <div class="stat-label">Features Needed</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-number">~3-4</div>
-                <div class="stat-label">Weeks to Demo</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-number">30</div>
-                <div class="stat-label">Demo Minutes</div>
+            <div class="task-grid" id="combat-tasks">
+                <div class="task" data-id="combat-1" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Weapon Base Class</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="combat-2" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Pistol Weapon</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="combat-3" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Shotgun Weapon</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="combat-4" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Weapon Equip/Holster</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="combat-5" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Ammo & Reload System</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="combat-6" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Weapon Ammo Save/Load</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="combat-7" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Auto-Aim System</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="combat-8" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Melee Weapon (Pipe/Knife)</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="combat-9" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Hit Reactions & Blood FX</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="progress-bar-container">
-            <div class="progress-bar-label">
-                <span>Overall Demo Readiness</span>
-                <span>~45%</span>
-            </div>
-            <div class="progress-bar">
-                <div class="progress-fill" style="width: 45%;"></div>
-            </div>
-        </div>
-    </section>
 
-    <!-- What You Already Have -->
-    <section class="current-features">
-        <h2>✅ Already Complete</h2>
-        <div class="feature-grid">
-            <div class="feature-item">
-                <span class="feature-check">✓</span>
-                <span>Tank Controls Movement</span>
+        <!-- Enemies -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">👹 Enemies</h2>
+                <span class="section-progress" id="enemy-progress"></span>
             </div>
-            <div class="feature-item">
-                <span class="feature-check">✓</span>
-                <span>Fixed Camera System</span>
-            </div>
-            <div class="feature-item">
-                <span class="feature-check">✓</span>
-                <span>Spline Camera Rails</span>
-            </div>
-            <div class="feature-item">
-                <span class="feature-check">✓</span>
-                <span>Auto-Aim / Lock-On (C++)</span>
-            </div>
-            <div class="feature-item">
-                <span class="feature-check">✓</span>
-                <span>Weapon System (Pistol, Shotgun)</span>
-            </div>
-            <div class="feature-item">
-                <span class="feature-check">✓</span>
-                <span>Health System w/ States</span>
-            </div>
-            <div class="feature-item">
-                <span class="feature-check">✓</span>
-                <span>3D Inventory Carousel</span>
-            </div>
-            <div class="feature-item">
-                <span class="feature-check">✓</span>
-                <span>Item Pickup System</span>
-            </div>
-            <div class="feature-item">
-                <span class="feature-check">✓</span>
-                <span>Notes/Documents Collection</span>
-            </div>
-            <div class="feature-item">
-                <span class="feature-check">✓</span>
-                <span>Item Inspection (3D Rotate)</span>
-            </div>
-            <div class="feature-item">
-                <span class="feature-check">✓</span>
-                <span>Interaction System</span>
-            </div>
-            <div class="feature-item">
-                <span class="feature-check">✓</span>
-                <span>Door System (Basic)</span>
+            <div class="task-grid" id="enemy-tasks">
+                <div class="task" data-id="enemy-1" data-status="partial">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Enemy Base Class (BP_EnemyBase)</div>
+                        <span class="task-status status-partial">In Progress</span>
+                    </div>
+                </div>
+                <div class="task" data-id="enemy-2" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Basic Shambler Enemy</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="enemy-3" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Enemy AI - Patrol Behavior</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="enemy-4" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Enemy AI - Chase & Attack</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="enemy-5" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Enemy Health & Death</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="enemy-6" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Enemy Attack Damage to Player</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
 
-    <!-- Demo Structure -->
-    <section class="demo-structure">
-        <h2>🎮 Demo Flow Structure (30 Minutes)</h2>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-time">0:00 - 3:00</div>
-                <div class="timeline-title">Opening & Arrival</div>
-                <div class="timeline-desc">Player arrives at location. Brief intro cutscene or text. Establish atmosphere with environmental storytelling. Pick up first document.</div>
+        <!-- Interactables & Puzzles -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">🚪 Interactables & Puzzles</h2>
+                <span class="section-progress" id="interact-progress"></span>
             </div>
-            <div class="timeline-item">
-                <div class="timeline-time">3:00 - 8:00</div>
-                <div class="timeline-title">Exploration Phase 1</div>
-                <div class="timeline-desc">Explore safe areas. Find pistol + limited ammo. Discover locked doors requiring keys. Collect 2-3 documents with story/hints.</div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-time">8:00 - 12:00</div>
-                <div class="timeline-title">First Puzzle</div>
-                <div class="timeline-desc">Simple puzzle to unlock new area (code lock or item combination). Introduces puzzle mechanics to player.</div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-time">12:00 - 18:00</div>
-                <div class="timeline-title">First Enemy Encounter</div>
-                <div class="timeline-desc">Encounter 1-2 enemies. Combat tutorial moment. Find save point (typewriter). Option to save progress. Find key item.</div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-time">18:00 - 24:00</div>
-                <div class="timeline-title">Exploration Phase 2</div>
-                <div class="timeline-desc">Use key to access new area. Find shotgun. Multiple enemy encounters. Resource management becomes important.</div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-time">24:00 - 28:00</div>
-                <div class="timeline-title">Second Puzzle + Mini-Boss</div>
-                <div class="timeline-desc">More complex puzzle sequence. Optional: tougher enemy or mini-boss encounter. Stakes feel higher.</div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-time">28:00 - 30:00</div>
-                <div class="timeline-title">Demo Ending</div>
-                <div class="timeline-desc">Reach demo endpoint. Cliffhanger moment or "To Be Continued" screen. Thank player for playing, request feedback.</div>
+            <div class="task-grid" id="interact-tasks">
+                <div class="task" data-id="interact-1" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Door System (BP_DoorMaster)</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="interact-2" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Interaction Interface (BPI_Interaction)</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="interact-3" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Item Inspection (BP_InspectItem)</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="interact-4" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Look At Spots (BP_LookAtSpotBase)</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="interact-5" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Locked Door (Requires Key)</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="interact-6" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Simple Puzzle (Code/Combination)</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="interact-7" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Save Point (Typewriter/Tape Recorder)</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="interact-8" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Item Box / Storage</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
 
-    <!-- Priority Legend -->
-    <div class="legend">
-        <div class="legend-item">
-            <div class="legend-dot critical"></div>
-            <span>Critical - Demo won't work without</span>
+        <!-- UI & HUD -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">🖥️ UI & HUD</h2>
+                <span class="section-progress" id="ui-progress"></span>
+            </div>
+            <div class="task-grid" id="ui-tasks">
+                <div class="task" data-id="ui-1" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Debug UI Widget</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="ui-2" data-status="done">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Inventory Grid Widget</div>
+                        <span class="task-status status-done">Implemented</span>
+                    </div>
+                </div>
+                <div class="task" data-id="ui-3" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Main Menu</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="ui-4" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Pause Menu</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="ui-5" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Health Status Indicator</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="ui-6" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Ammo Counter HUD</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="ui-7" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Interaction Prompt</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="ui-8" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Document/Note Reader UI</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="legend-item">
-            <div class="legend-dot high"></div>
-            <span>High - Core experience</span>
+
+        <!-- Audio & Atmosphere -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">🔊 Audio & Atmosphere</h2>
+                <span class="section-progress" id="audio-progress"></span>
+            </div>
+            <div class="task-grid" id="audio-tasks">
+                <div class="task" data-id="audio-1" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Ambient Sound System</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="audio-2" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Footstep Sounds</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="audio-3" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Weapon Sound Effects</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="audio-4" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Door/Interaction SFX</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="audio-5" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Enemy Sounds</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="audio-6" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Background Music/Tension</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="legend-item">
-            <div class="legend-dot medium"></div>
-            <span>Medium - Polish & feel</span>
+
+        <!-- Demo Level -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">🗺️ Demo Level</h2>
+                <span class="section-progress" id="level-progress"></span>
+            </div>
+            <div class="task-grid" id="level-tasks">
+                <div class="task" data-id="level-1" data-status="partial">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Demo Level Layout/Blockout</div>
+                        <span class="task-status status-partial">Dev Test Level</span>
+                    </div>
+                </div>
+                <div class="task" data-id="level-2" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Fixed Camera Placements</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="level-3" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Lighting Pass</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="level-4" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Item/Pickup Placement</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="level-5" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Enemy Spawn Points</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="level-6" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Demo Start → End Flow</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="legend-item">
-            <div class="legend-dot done"></div>
-            <span>Complete</span>
+
+        <!-- Polish & Ship -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">✨ Polish & Ship</h2>
+                <span class="section-progress" id="polish-progress"></span>
+            </div>
+            <div class="task-grid" id="polish-tasks">
+                <div class="task" data-id="polish-1" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Screen Fade Transitions</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="polish-2" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Post-Process Effects</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="polish-3" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Controller Support</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="polish-4" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Settings Menu (Audio/Graphics)</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="polish-5" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Build & Package Test</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+                <div class="task" data-id="polish-6" data-status="todo">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-text">Playtest & Bug Fixes</div>
+                        <span class="task-status status-todo">To Do</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- Phase 1: Core Systems -->
-    <section class="phase">
-        <div class="phase-header">
-            <div class="phase-number">1</div>
-            <div class="phase-info">
-                <h2>Core Systems</h2>
-                <p>Essential features required for a playable demo loop</p>
-            </div>
-            <div class="phase-time">
-                <div class="time">~5-6 days</div>
-                <div class="label">Estimated</div>
-            </div>
-        </div>
+    <button class="copy-url" onclick="copyURL()">📋 Copy Progress URL</button>
+    <div class="toast" id="toast">URL copied to clipboard!</div>
 
-        <div class="task-list">
-            <div class="task">
-                <div class="task-order">1</div>
-                <div class="task-content">
-                    <h3>Save/Load System</h3>
-                    <p>USaveGame class storing player position, inventory, health, collected items, unlocked doors. Save points as interactable typewriters.</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">2-3 days</span>
-            </div>
+    <script>
+        // Get all tasks in a consistent order
+        function getAllTasks() {
+            return Array.from(document.querySelectorAll('.task[data-id]'));
+        }
 
-            <div class="task">
-                <div class="task-order">2</div>
-                <div class="task-content">
-                    <h3>Player HUD</h3>
-                    <p>Health status display (Fine/Caution/Danger or ECG), ammo counter, interaction prompt. Minimal, RE-style presentation.</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">1 day</span>
-            </div>
+        // Encode state to compact base64 string
+        function encodeState() {
+            const tasks = getAllTasks();
+            let binary = '';
+            
+            tasks.forEach(task => {
+                binary += task.classList.contains('completed') ? '1' : '0';
+            });
+            
+            // Pad to multiple of 6 for base64
+            while (binary.length % 6 !== 0) {
+                binary += '0';
+            }
+            
+            // Convert binary to base64-like string (using URL-safe chars)
+            let result = '';
+            for (let i = 0; i < binary.length; i += 6) {
+                const chunk = binary.substr(i, 6);
+                const value = parseInt(chunk, 2);
+                // Use 0-9, A-Z, a-z (62 chars) - URL safe
+                if (value < 10) result += String.fromCharCode(48 + value); // 0-9
+                else if (value < 36) result += String.fromCharCode(65 + value - 10); // A-Z
+                else if (value < 62) result += String.fromCharCode(97 + value - 36); // a-z
+                else result += value === 62 ? '-' : '_'; // URL-safe chars
+            }
+            
+            return result;
+        }
 
-            <div class="task">
-                <div class="task-order">3</div>
-                <div class="task-content">
-                    <h3>Pause Menu</h3>
-                    <p>Access inventory, view collected files/map, options (volume, brightness), quit to title. Game pauses while open.</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">1-2 days</span>
-            </div>
+        // Decode state from compact base64 string
+        function decodeState(encoded) {
+            if (!encoded) return [];
+            
+            let binary = '';
+            for (let char of encoded) {
+                let value;
+                const code = char.charCodeAt(0);
+                if (code >= 48 && code <= 57) value = code - 48; // 0-9
+                else if (code >= 65 && code <= 90) value = code - 65 + 10; // A-Z
+                else if (code >= 97 && code <= 122) value = code - 97 + 36; // a-z
+                else if (char === '-') value = 62;
+                else if (char === '_') value = 63;
+                else continue;
+                
+                binary += value.toString(2).padStart(6, '0');
+            }
+            
+            const completed = [];
+            const tasks = getAllTasks();
+            for (let i = 0; i < tasks.length && i < binary.length; i++) {
+                if (binary[i] === '1') {
+                    completed.push(tasks[i]);
+                }
+            }
+            
+            return completed;
+        }
 
-            <div class="task">
-                <div class="task-order">4</div>
-                <div class="task-content">
-                    <h3>Game Over Screen</h3>
-                    <p>Triggered on player death. Options: Retry (reload last save), Load Game, Quit. Death animation/fade to black.</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">0.5 day</span>
-            </div>
+        // Load state from URL
+        function loadState() {
+            const params = new URLSearchParams(window.location.search);
+            const encoded = params.get('s');
+            
+            const completed = decodeState(encoded);
+            completed.forEach(task => {
+                task.classList.add('completed');
+            });
+            
+            updateProgress();
+        }
 
-            <div class="task">
-                <div class="task-order">5</div>
-                <div class="task-content">
-                    <h3>Title Screen</h3>
-                    <p>New Game, Load Game, Options, Quit. Simple atmospheric background. Demo version indicator.</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">0.5 day</span>
-            </div>
-        </div>
-    </section>
+        // Save state to URL
+        function saveState() {
+            const encoded = encodeState();
+            const url = new URL(window.location.href);
+            
+            // Only add param if there are completed tasks
+            const hasCompleted = document.querySelectorAll('.task.completed').length > 0;
+            if (hasCompleted) {
+                url.searchParams.set('s', encoded);
+            } else {
+                url.searchParams.delete('s');
+            }
+            
+            window.history.replaceState({}, '', url);
+        }
 
-    <!-- Phase 2: Combat & Enemies -->
-    <section class="phase">
-        <div class="phase-header">
-            <div class="phase-number">2</div>
-            <div class="phase-info">
-                <h2>Combat & Enemies</h2>
-                <p>Make enemies threatening and combat functional</p>
-            </div>
-            <div class="phase-time">
-                <div class="time">~4-5 days</div>
-                <div class="label">Estimated</div>
-            </div>
-        </div>
+        // Update progress bars
+        function updateProgress() {
+            const sections = [
+                { id: 'core', tasks: 'core-tasks' },
+                { id: 'inventory', tasks: 'inventory-tasks' },
+                { id: 'combat', tasks: 'combat-tasks' },
+                { id: 'enemy', tasks: 'enemy-tasks' },
+                { id: 'interact', tasks: 'interact-tasks' },
+                { id: 'ui', tasks: 'ui-tasks' },
+                { id: 'audio', tasks: 'audio-tasks' },
+                { id: 'level', tasks: 'level-tasks' },
+                { id: 'polish', tasks: 'polish-tasks' }
+            ];
 
-        <div class="task-list">
-            <div class="task">
-                <div class="task-order">6</div>
-                <div class="task-content">
-                    <h3>Enemy AI - Basic</h3>
-                    <p>Behavior Tree: Idle → Patrol → Chase → Attack states. NavMesh pathfinding. Sight/hearing perception. One enemy type is enough for demo.</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">2-3 days</span>
-            </div>
+            let totalTasks = 0;
+            let totalCompleted = 0;
 
-            <div class="task">
-                <div class="task-order">7</div>
-                <div class="task-content">
-                    <h3>Weapon Hit Detection</h3>
-                    <p>Line trace from muzzle, apply damage on hit. Muzzle flash VFX. Hit feedback (enemy flinch, blood splatter).</p>
-                </div>
-                <span class="task-status status-partial">Partial</span>
-                <span class="task-time">1 day</span>
-            </div>
+            sections.forEach(section => {
+                const container = document.getElementById(section.tasks);
+                const tasks = container.querySelectorAll('.task');
+                const completed = container.querySelectorAll('.task.completed');
+                
+                totalTasks += tasks.length;
+                totalCompleted += completed.length;
 
-            <div class="task">
-                <div class="task-order">8</div>
-                <div class="task-content">
-                    <h3>Enemy Attack & Damage</h3>
-                    <p>Enemy deals damage to player on attack. Attack animation with clear telegraph. Player knockback/stagger on hit.</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">1 day</span>
-            </div>
+                const progressEl = document.getElementById(`${section.id}-progress`);
+                if (progressEl) {
+                    progressEl.textContent = `${completed.length}/${tasks.length}`;
+                }
+            });
 
-            <div class="task">
-                <div class="task-order">9</div>
-                <div class="task-content">
-                    <h3>Enemy Death</h3>
-                    <p>Death animation, ragdoll, or dissolve effect. Remove from NavMesh. Optional: item drop on death.</p>
-                </div>
-                <span class="task-status status-partial">Partial</span>
-                <span class="task-time">0.5 day</span>
-            </div>
-        </div>
-    </section>
+            const percentage = totalTasks > 0 ? Math.round((totalCompleted / totalTasks) * 100) : 0;
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = `${percentage}%`;
+            progressFill.textContent = `${percentage}% Complete (${totalCompleted}/${totalTasks})`;
+        }
 
-    <!-- Phase 3: Progression & Puzzles -->
-    <section class="phase">
-        <div class="phase-header">
-            <div class="phase-number">3</div>
-            <div class="phase-info">
-                <h2>Progression & Puzzles</h2>
-                <p>Gate player progress and add exploration rewards</p>
-            </div>
-            <div class="phase-time">
-                <div class="time">~3-4 days</div>
-                <div class="label">Estimated</div>
-            </div>
-        </div>
+        // Toggle task
+        document.querySelectorAll('.task').forEach(task => {
+            task.addEventListener('click', () => {
+                task.classList.toggle('completed');
+                saveState();
+                updateProgress();
+            });
+        });
 
-        <div class="task-list">
-            <div class="task">
-                <div class="task-order">10</div>
-                <div class="task-content">
-                    <h3>Key/Lock System</h3>
-                    <p>Key items in PDA_Pickups with KeyID. Doors check for required key in inventory. "This door is locked" / "Used the [Key Name]" feedback.</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">1 day</span>
-            </div>
+        // Copy URL
+        function copyURL() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2000);
+            });
+        }
 
-            <div class="task">
-                <div class="task-order">11</div>
-                <div class="task-content">
-                    <h3>Code Lock Puzzle</h3>
-                    <p>Keypad UI widget. 3-4 digit code. Solution found in documents. Unlocks door/container on correct input.</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">1 day</span>
-            </div>
-
-            <div class="task">
-                <div class="task-order">12</div>
-                <div class="task-content">
-                    <h3>Simple Map System</h3>
-                    <p>Collectable map item. 2D image viewer in pause menu. Manual annotations for locked doors (optional for demo).</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">1 day</span>
-            </div>
-
-            <div class="task">
-                <div class="task-order">13</div>
-                <div class="task-content">
-                    <h3>Door Transition Screens</h3>
-                    <p>Black screen with door opening animation/sound during room transitions. Hides loading, adds classic RE feel.</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">0.5 day</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Phase 4: Audio & Atmosphere -->
-    <section class="phase">
-        <div class="phase-header">
-            <div class="phase-number">4</div>
-            <div class="phase-info">
-                <h2>Audio & Atmosphere</h2>
-                <p>Sound design is critical for horror - don't skip this</p>
-            </div>
-            <div class="phase-time">
-                <div class="time">~2-3 days</div>
-                <div class="label">Estimated</div>
-            </div>
-        </div>
-
-        <div class="task-list">
-            <div class="task">
-                <div class="task-order">14</div>
-                <div class="task-content">
-                    <h3>Basic Audio Manager</h3>
-                    <p>Play/stop ambient loops per room. Crossfade between areas. Combat music trigger when enemies nearby. Safe room music.</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">1 day</span>
-            </div>
-
-            <div class="task">
-                <div class="task-order">15</div>
-                <div class="task-content">
-                    <h3>Essential Sound Effects</h3>
-                    <p>Footsteps (2-3 surfaces), gunshots, reload, door open/close, item pickup, menu navigation, enemy sounds.</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">1 day</span>
-            </div>
-
-            <div class="task">
-                <div class="task-order">16</div>
-                <div class="task-content">
-                    <h3>Ambient Audio</h3>
-                    <p>Background drones, distant sounds, room-specific ambience. Can use free horror ambient packs initially.</p>
-                </div>
-                <span class="task-status status-todo">Todo</span>
-                <span class="task-time">0.5 day</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Phase 5: Polish (Optional) -->
-    <section class="phase">
-        <div class="phase-header">
-            <div class="phase-number">5</div>
-            <div class="phase-info">
-                <h2>Polish & Nice-to-Have</h2>
-                <p>If time permits - adds to the experience but not required</p>
-            </div>
-            <div class="phase-time">
-                <div class="time">~2-3 days</div>
-                <div class="label">Optional</div>
-            </div>
-        </div>
-
-        <div class="task-list">
-            <div class="task">
-                <div class="task-order">17</div>
-                <div class="task-content">
-                    <h3>PSX Visual Filter</h3>
-                    <p>Post-process: vertex jitter, affine texture warping, reduced resolution, dithering, scanlines. Authentic PS1 look.</p>
-                </div>
-                <span class="task-status status-optional">Optional</span>
-                <span class="task-time">1 day</span>
-            </div>
-
-            <div class="task">
-                <div class="task-order">18</div>
-                <div class="task-content">
-                    <h3>Item Pickup Fanfare</h3>
-                    <p>"You got the [Item Name]" full-screen display with item model and description. Classic RE item acquisition moment.</p>
-                </div>
-                <span class="task-status status-optional">Optional</span>
-                <span class="task-time">0.5 day</span>
-            </div>
-
-            <div class="task">
-                <div class="task-order">19</div>
-                <div class="task-content">
-                    <h3>Ink Ribbon Save System</h3>
-                    <p>Require consumable item to save. Adds tension and resource management. Can be toggled for accessibility.</p>
-                </div>
-                <span class="task-status status-optional">Optional</span>
-                <span class="task-time">0.5 day</span>
-            </div>
-
-            <div class="task">
-                <div class="task-order">20</div>
-                <div class="task-content">
-                    <h3>Quick Turn (180°)</h3>
-                    <p>Down + Run button instantly turns player around. Essential for escaping enemies. Quality of life feature.</p>
-                </div>
-                <span class="task-status status-optional">Optional</span>
-                <span class="task-time">0.5 day</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Master Checklist -->
-    <section class="checklist">
-        <h2>📋 Demo Release Checklist</h2>
-        
-        <div class="check-item done">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Player can move with tank controls</strong>
-                <span>Walk, run, turn in place</span>
-            </div>
-        </div>
-
-        <div class="check-item done">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Camera system works</strong>
-                <span>Fixed cameras with smooth transitions</span>
-            </div>
-        </div>
-
-        <div class="check-item done">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Player can shoot and reload</strong>
-                <span>Weapons function correctly</span>
-            </div>
-        </div>
-
-        <div class="check-item done">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Player can pick up items</strong>
-                <span>Items added to inventory</span>
-            </div>
-        </div>
-
-        <div class="check-item done">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Player can read documents</strong>
-                <span>Notes viewable in UI</span>
-            </div>
-        </div>
-
-        <div class="check-item">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Player can save/load game</strong>
-                <span>Progress persists between sessions</span>
-            </div>
-        </div>
-
-        <div class="check-item">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Player can see health/ammo</strong>
-                <span>HUD displays vital info</span>
-            </div>
-        </div>
-
-        <div class="check-item">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Player can pause and access menu</strong>
-                <span>Inventory, files, options accessible</span>
-            </div>
-        </div>
-
-        <div class="check-item">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Enemies can kill the player</strong>
-                <span>Combat is threatening</span>
-            </div>
-        </div>
-
-        <div class="check-item">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Player can kill enemies</strong>
-                <span>Weapons deal damage</span>
-            </div>
-        </div>
-
-        <div class="check-item">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Game Over screen works</strong>
-                <span>Death is handled gracefully</span>
-            </div>
-        </div>
-
-        <div class="check-item">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Keys unlock doors</strong>
-                <span>Progression gating works</span>
-            </div>
-        </div>
-
-        <div class="check-item">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>At least one puzzle works</strong>
-                <span>Code lock or similar</span>
-            </div>
-        </div>
-
-        <div class="check-item">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Audio plays correctly</strong>
-                <span>Ambient, SFX, music all working</span>
-            </div>
-        </div>
-
-        <div class="check-item">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>Demo has clear start and end</strong>
-                <span>Title screen → Gameplay → End screen</span>
-            </div>
-        </div>
-
-        <div class="check-item">
-            <div class="check-box"></div>
-            <div class="check-text">
-                <strong>No game-breaking bugs</strong>
-                <span>Playtested multiple times</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Time Summary -->
-    <section class="demo-structure">
-        <h2>⏱️ Time Estimate Summary</h2>
-        <table class="summary-table">
-            <thead>
-                <tr>
-                    <th>Phase</th>
-                    <th>Description</th>
-                    <th>Estimate</th>
-                    <th>Priority</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Phase 1</strong></td>
-                    <td>Core Systems (Save, HUD, Menus)</td>
-                    <td>5-6 days</td>
-                    <td><span class="task-status status-todo">Critical</span></td>
-                </tr>
-                <tr>
-                    <td><strong>Phase 2</strong></td>
-                    <td>Combat & Enemies</td>
-                    <td>4-5 days</td>
-                    <td><span class="task-status status-todo">Critical</span></td>
-                </tr>
-                <tr>
-                    <td><strong>Phase 3</strong></td>
-                    <td>Progression & Puzzles</td>
-                    <td>3-4 days</td>
-                    <td><span class="task-status status-partial">High</span></td>
-                </tr>
-                <tr>
-                    <td><strong>Phase 4</strong></td>
-                    <td>Audio & Atmosphere</td>
-                    <td>2-3 days</td>
-                    <td><span class="task-status status-partial">High</span></td>
-                </tr>
-                <tr>
-                    <td><strong>Phase 5</strong></td>
-                    <td>Polish (Optional)</td>
-                    <td>2-3 days</td>
-                    <td><span class="task-status status-optional">Optional</span></td>
-                </tr>
-                <tr>
-                    <td><strong>Level Design</strong></td>
-                    <td>Build actual demo level</td>
-                    <td>3-5 days</td>
-                    <td><span class="task-status status-todo">Critical</span></td>
-                </tr>
-                <tr>
-                    <td><strong>Testing</strong></td>
-                    <td>Playtest & bug fixes</td>
-                    <td>2-3 days</td>
-                    <td><span class="task-status status-todo">Critical</span></td>
-                </tr>
-                <tr style="background: var(--bg-dark);">
-                    <td><strong>TOTAL</strong></td>
-                    <td>Complete Demo</td>
-                    <td><strong>21-29 days</strong></td>
-                    <td><strong>~3-4 weeks</strong></td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-
-</div>
-
-<footer>
-    <p>Project SF - Demo Development Roadmap</p>
-    <p style="font-size: 0.85rem;">Target: 30-minute playable demo for feedback</p>
-    <p style="font-size: 0.85rem; margin-top: 10px;">Generated January 2026 | Unreal Engine 5.7</p>
-</footer>
-
+        // Initialize
+        loadState();
+    </script>
 </body>
 </html>
